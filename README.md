@@ -59,6 +59,24 @@ agy
 
 ---
 
+## Contributing to this repository
+
+This repository publishes the CLI documentation, changelog, and shell examples;
+it does not contain the CLI implementation or a local build target. To validate
+the executable examples before opening a pull request:
+
+```bash
+git clone https://github.com/google-antigravity/antigravity-cli.git
+cd antigravity-cli
+bash -n examples/statusline/statusline.sh examples/title/title.sh
+shellcheck examples/statusline/statusline.sh examples/title/title.sh  # if installed
+```
+
+The separate [Antigravity SDK for Python](https://github.com/google-antigravity/antigravity-sdk-python)
+is not a dependency, submodule, or vendored component of this repository.
+
+---
+
 ## Authentication
 
 The CLI authenticates via the system keyring, falling back to Google Sign-In if no active session exists.
